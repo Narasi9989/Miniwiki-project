@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Wiki: Meeting Script</title>
+<meta name="claude:search" content="A spoken script, about two and a half minutes long, for presenting an internal team wiki app in a meeting. It covers the app's purpose, what people can do, how pages are organised and the value to the team, followed by a short demo plan and a list of points to check before the meeting. Laid out as a clean black-and-white speaker's sheet with mint highlights and a copy button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, plain speaker's sheet you can read from on a laptop in a meeting.
+   IDEA: a printed cue card: big readable lines, timing in the margin, things to check marked in highlighter.
+   PICTURE: the script itself, with a timing rail down the left showing where you are in the 2–3 minutes.
+   COLOUR and TYPE: black and white plus one mint highlighter; Space Grotesk headings, Inter body.
+   LAYOUT: one reading column; timing rail beside each part; check list and demo steps below. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f0e);--ink:light-dark(#111312,#eef2ef);--soft:light-dark(#5b605d,#a3aaa6);--line:light-dark(#e4e7e5,#262a28);--mint:light-dark(#b8f5d0,#1f5c3c);--mintink:light-dark(#0f3d25,#c9f8dc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:780px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) 64px}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}
+h2{font-size:24px;margin:56px 0 16px}
+.lede{color:var(--soft);margin:12px 0 0;max-width:62ch}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0 8px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.meta{font-size:14px;color:var(--soft)}
+.rail{margin-top:28px;border-top:1px solid var(--line)}
+.part{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.when{font-size:13px;color:var(--soft);padding-top:4px}
+.when b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.say p{margin:0 0 12px;font-size:19px;line-height:1.6}
+.say p:last-child{margin-bottom:0}
+mark{background:var(--mint);color:var(--mintink);padding:1px 5px;border-radius:4px}
+.pause{color:var(--soft);font-style:italic;font-size:15px}
+ol,ul{padding-left:1.3em;margin:0}
+li{margin:0 0 12px}
+.check li::marker{content:"☐  "}
+code{font:15px ui-monospace,Consolas,monospace;background:var(--line);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--soft);margin-top:40px}
+@media(max-width:600px){.part{grid-template-columns:minmax(0,1fr);gap:6px}.when b{display:inline;margin-right:8px}.say p{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Mini Wiki: what to say in the meeting</h1>
+  <p class="lede">About 400 words, roughly 2½ minutes at a relaxed pace. <mark>Highlighted</mark> parts are things to check before the meeting; each one is explained in the list further down.</p>
+  <div class="bar">
+    <button id="copy" type="button">Copy script text</button>
+    <span class="meta" id="copied" role="status"></span>
+  </div>
+
+  <div class="rail" id="script">
+    <div class="part"><div class="when"><b>0:00</b>Opening</div><div class="say">
+      <p>Thanks for the time. I'd like to show you Mini Wiki. It's one place where a team keeps its know-how: how-to guides, fixes for common problems, onboarding notes.</p>
+      <p>Instead of hunting through chats, emails and old folders, people search in one place and find an answer they can trust.</p>
+    </div></div>
+
+    <div class="part"><div class="when"><b>0:20</b>The problem</div><div class="say">
+      <p>The problem is simple. Knowledge sits in people's heads and in scattered files. When someone is busy, or leaves, it's hard to find. And old pages quietly go out of date. Mini Wiki is built to fix both: finding things, and keeping them correct.</p>
+    </div></div>
+
+    <div class="part"><div class="when"><b>0:40</b>What people can do</div><div class="say">
+      <p>There are three kinds of users. Viewers read. Editors write and update pages. Admins look after the whole thing: people, settings and approvals.</p>
+      <p>Writing is easy. You can start from a ready-made template, like a runbook, a troubleshooting guide or an onboarding guide, or bring in a text file you already have.</p>
+      <p>Before a page goes live, it can go to a reviewer. They either approve it or send it back for changes. So readers only see pages someone has checked.</p>
+      <p>Every change is kept, so we can see who changed what, and compare it with older versions. People can also comment on a page, mention a colleague by name, and that colleague gets a notice inside the app.</p>
+    </div></div>
+
+    <div class="part"><div class="when"><b>1:30</b>How it's organised</div><div class="say">
+      <p>Pages are organised three ways. Each page sits in a category, like a main shelf. Tags are small labels for topics that cut across shelves. And collections are hand-picked sets. For example, everything a new joiner should read in their first week.</p>
+      <p>On top of that there's search. Press Control and K anywhere, type a few words, and jump straight to the page. People can also save pages they use often and see what they opened recently.</p>
+    </div></div>
+
+    <div class="part"><div class="when"><b>2:05</b>Why it matters</div><div class="say">
+      <p>For the team, that means less time asking around, faster onboarding, and fewer mistakes from outdated instructions.</p>
+      <p>There's also a health check that scores the whole wiki. It points out pages nobody has updated in a while, broken links, likely duplicates and pages with missing labels, so we know what to clean up. And a simple report shows what people read and search for, so we can see which gaps to fill.</p>
+      <p><mark>There's also an optional AI assistant that answers questions from our own pages and helps draft new ones.</mark></p>
+    </div></div>
+
+    <div class="part"><div class="when"><b>2:35</b>Close</div><div class="say">
+      <p>Let me show you quickly how it works.</p>
+      <p class="pause">(Move to the demo.)</p>
+    </div></div>
+  </div>
+
+  <h2>Check these before the meeting</h2>
+  <ul class="check">
+    <li><b>AI assistant.</b> It is switched off unless someone has set it up (<code>AI_ENABLED=true</code> plus a provider in <code>backend/.env</code>). If it isn't on in the copy you'll show, skip that highlighted line.</li>
+    <li><b>Where it runs.</b> The script avoids saying the team uses it today. Confirm whether it runs only on your laptop or somewhere the team can reach, and be ready if your manager asks.</li>
+    <li><b>Who can approve.</b> Admins can always approve. Editors can approve only if the admin setting "editors can approve" is on. Check that setting in your copy before saying who reviews.</li>
+    <li><b>Sample data.</b> The demo logins and sample pages are created automatically the first time the app starts with an empty database. Log in once beforehand to confirm they're there.</li>
+    <li><b>Don't demo sign-up.</b> Right now anyone signing up can pick the Admin role. It's on the fix list from the review. If asked, say sign-up will be limited to Viewer before rollout.</li>
+  </ul>
+
+  <h2>Suggested demo (about 2 minutes)</h2>
+  <ol>
+    <li><b>Find something.</b> Log in as the editor (<code>sonal.editor@miniwiki.com</code> / <code>Editor@123</code>). Press <b>Ctrl + K</b>, type a word from one of the sample pages, and open it. Point out the contents list beside the page.</li>
+    <li><b>Write something.</b> Open a collection, click <b>New article here</b>, pick the <b>Troubleshooting Guide</b> template, fill in a title and save.</li>
+    <li><b>Send it for review.</b> On the new page, click <b>Request review</b> and choose the admin as reviewer.</li>
+    <li><b>Approve it.</b> Log in as the admin (<code>narasimha.admin@miniwiki.com</code> / <code>Admin@123</code>). Show the notification, open the review and click <b>Approve</b>. The page is now published.</li>
+    <li><b>Show the health check.</b> Open Knowledge Health and click <b>Run health scan</b> to show the score and the list of pages that need attention.</li>
+    <li><b>Optional: the reader's view.</b> Log in as the viewer (<code>tharun.viewer@miniwiki.com</code> / <code>Viewer@123</code>). Only published pages are visible, with no drafts.</li>
+  </ol>
+  <p class="note">Rehearse steps 2–4 once beforehand, so you know which search word and collection to use with your sample data.</p>
+</div>
+<script>
+{
+  const btn = document.getElementById('copy');
+  const out = document.getElementById('copied');
+  btn.addEventListener('click', async () => {
+    const text = [...document.querySelectorAll('#script .say p:not(.pause)')].map(p => p.textContent.trim()).join('\n\n');
+    try { await navigator.clipboard.writeText(text); out.textContent = 'Script copied.'; }
+    catch (e) { out.textContent = 'Copy was blocked. Select the text and copy it instead.'; }
+  });
+}
+</script>
+</body>
+</html>

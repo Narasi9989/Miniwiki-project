@@ -1,0 +1,5 @@
+/* Tailwind CSS utilities (preflight/reset disabled - see tailwind.config.js).
+   Imported first so the hand-written design system below can still override utilities where needed. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

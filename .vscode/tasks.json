@@ -1,0 +1,94 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Backend: install",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "windows": {
+        "command": "if (-not (Test-Path .venv)) { python -m venv .venv }; .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt -r requirements-dev.txt"
+      },
+      "linux": {
+        "command": "[ -d .venv ] || python3 -m venv .venv; .venv/bin/pip install -r requirements.txt -r requirements-dev.txt"
+      },
+      "osx": {
+        "command": "[ -d .venv ] || python3 -m venv .venv; .venv/bin/pip install -r requirements.txt -r requirements-dev.txt"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Frontend: install",
+      "type": "shell",
+      "command": "npm install",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: run",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --reload --port 8000" },
+      "linux": { "command": ".venv/bin/python -m uvicorn app.main:app --reload --port 8000" },
+      "osx": { "command": ".venv/bin/python -m uvicorn app.main:app --reload --port 8000" },
+      "isBackground": true,
+      "presentation": { "group": "servers", "panel": "dedicated" },
+      "problemMatcher": {
+        "owner": "uvicorn",
+        "pattern": { "regexp": "^__never_match__$" },
+        "background": {
+          "beginsPattern": ".*(Will watch for changes|Started server process).*",
+          "endsPattern": ".*Application startup complete.*"
+        }
+      }
+    },
+    {
+      "label": "Frontend: run",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "presentation": { "group": "servers", "panel": "dedicated" },
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": { "regexp": "^__never_match__$" },
+        "background": {
+          "beginsPattern": ".*VITE.*",
+          "endsPattern": ".*Local:.*"
+        }
+      }
+    },
+    {
+      "label": "Mini Wiki: start all",
+      "dependsOn": ["Backend: run", "Frontend: run"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: test",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe -m pytest -v" },
+      "linux": { "command": ".venv/bin/python -m pytest -v" },
+      "osx": { "command": ".venv/bin/python -m pytest -v" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Frontend: build",
+      "type": "shell",
+      "command": "npm run build",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: reseed database",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe seed.py --reset" },
+      "linux": { "command": ".venv/bin/python seed.py --reset" },
+      "osx": { "command": ".venv/bin/python seed.py --reset" },
+      "problemMatcher": []
+    }
+  ]
+}
